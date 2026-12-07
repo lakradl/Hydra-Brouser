@@ -1,0 +1,6 @@
+{
+  "name": "Hydra Browser",
+  "description": "Fast, private Android WebView browser with multi-profile isolation, built-in WireGuard VPN, ad-blocking, userscripts, shared home pins, and reliable background downloads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

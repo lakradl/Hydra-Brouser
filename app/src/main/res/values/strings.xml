@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Hydra Browser</string>
+    <string name="new_tab">New Tab</string>
+    <string name="incognito_tab">Private Tab</string>
+    <string name="search_or_enter_address">Search or enter website address</string>
+    <string name="pinned_websites">Pinned websites</string>
+    <string name="most_visited">Most visited</string>
+    <string name="bookmarks">Bookmarks</string>
+    <string name="history">History</string>
+    <string name="downloads">Downloads</string>
+    <string name="settings">Settings</string>
+    <string name="pin_to_home">Pin to home</string>
+    <string name="unpin_from_home">Unpin from home</string>
+    <string name="pin_webpage">Pin webpage</string>
+    <string name="manage_home_pins">Manage home pins</string>
+    <string name="pinned_to_home_toast">Pinned to home in all accounts</string>
+    <string name="unpinned_from_home_toast">Unpinned from home</string>
+    <string name="vpn_title">WireGuard VPN</string>
+    <string name="extensions_title">Userscript Extensions</string>
+    <string name="profiles_title">Profiles</string>
+    <string name="tabs_title">Tabs</string>
+    <string name="find_in_page">Find in page</string>
+    <string name="desktop_site">Desktop site</string>
+    <string name="share_page">Share page</string>
+    <string name="save_as_pdf">Save as PDF</string>
+</resources>

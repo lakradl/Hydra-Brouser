@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Unified Hydra Browser Dark Palette (Obsidian Navy & Luminous Cyan) -->
+    <color name="hydra_primary">#FF38BDF8</color>
+    <color name="hydra_on_primary">#FF062033</color>
+    <color name="hydra_primary_container">#FF0C334F</color>
+    <color name="hydra_on_primary_container">#FFBAE6FD</color>
+
+    <color name="hydra_secondary">#FF2DD4BF</color>
+    <color name="hydra_on_secondary">#FF042F2E</color>
+    <color name="hydra_secondary_container">#FF113B3A</color>
+    <color name="hydra_on_secondary_container">#FF99F6E4</color>
+
+    <color name="hydra_tertiary">#FFA78BFA</color>
+    <color name="hydra_on_tertiary">#FF1E103D</color>
+    <color name="hydra_tertiary_container">#FF2E1F54</color>
+    <color name="hydra_on_tertiary_container">#FFDDD6FE</color>
+
+    <color name="hydra_background">#FF090E1A</color>
+    <color name="hydra_on_background">#FFF1F5F9</color>
+    <color name="hydra_surface">#FF101726</color>
+    <color name="hydra_on_surface">#FFF1F5F9</color>
+    <color name="hydra_surface_variant">#FF192338</color>
+    <color name="hydra_on_surface_variant">#FF94A3B8</color>
+    <color name="hydra_surface_container_low">#FF0D1422</color>
+    <color name="hydra_surface_container">#FF131C2E</color>
+    <color name="hydra_surface_container_high">#FF1A263D</color>
+    <color name="hydra_surface_container_highest">#FF22314D</color>
+
+    <color name="hydra_outline">#FF334155</color>
+    <color name="hydra_outline_variant">#FF1E293B</color>
+
+    <color name="hydra_error">#FFF87171</color>
+    <color name="hydra_on_error">#FF450A0A</color>
+    <color name="hydra_error_container">#FF45141A</color>
+    <color name="hydra_on_error_container">#FFFECACA</color>
+
+    <color name="hydra_success">#FF34D399</color>
+    <color name="hydra_success_container">#FF0C3B2E</color>
+    <color name="hydra_on_success_container">#FFA7F3D0</color>
+
+    <color name="hydra_warning">#FFFBBF24</color>
+    <color name="hydra_warning_container">#FF422B0B</color>
+    <color name="hydra_on_warning_container">#FFFDE68A</color>
+
+    <color name="hydra_incognito_bar">#FF211342</color>
+    <color name="hydra_incognito_on_bar">#FFEDE9FE</color>
+
+    <!-- Curated Profile & Tab Group Accent Tokens (Luminous on Dark) -->
+    <color name="profile_cyan">#FF38BDF8</color>
+    <color name="profile_teal">#FF2DD4BF</color>
+    <color name="profile_violet">#FFA78BFA</color>
+    <color name="profile_rose">#FFFB7185</color>
+    <color name="profile_amber">#FFFBBF24</color>
+    <color name="profile_emerald">#FF34D399</color>
+    <color name="profile_indigo">#FF818CF8</color>
+    <color name="profile_slate">#FF94A3B8</color>
+</resources>
