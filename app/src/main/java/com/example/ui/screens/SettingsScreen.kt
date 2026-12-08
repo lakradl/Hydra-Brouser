@@ -286,7 +286,7 @@ fun SettingsScreen(
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text("Hydra Browser v2.4", style = MaterialTheme.typography.titleSmall)
                         Text(
-                            "Package: com.securebrowser.app • Android System WebView • WireGuard GoBackend",
+                            "Package: ${com.example.BuildConfig.APPLICATION_ID} • Android System WebView • WireGuard GoBackend",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

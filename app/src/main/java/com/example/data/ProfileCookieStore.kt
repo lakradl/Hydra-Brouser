@@ -45,17 +45,22 @@ class ProfileCookieStore(private val context: Context) {
         }
     }
 
-    fun profilePartitionName(profileId: Long): String = "hydra_profile_$profileId"
+    fun profilePartitionName(profileId: Long): String =
+        if (profileId <= 1L) androidx.webkit.Profile.DEFAULT_PROFILE_NAME else "hydra_profile_$profileId"
 
     /**
      * Binds a WebView to the native WebKit multi-profile partition when supported.
+     * Must be invoked on the main (UI) thread.
      */
     fun bindWebViewToProfile(webView: WebView, profileId: Long, isIncognito: Boolean) {
         if (supportsNativeMultiProfile) {
             try {
                 val targetName = if (isIncognito) "hydra_incognito_ephemeral" else profilePartitionName(profileId)
-                ProfileStore.getInstance().getOrCreateProfile(targetName)
-                WebViewCompat.setProfile(webView, targetName)
+                // Default WebView already starts attached to Profile.DEFAULT_PROFILE_NAME; avoid unnecessary re-bind race
+                if (targetName != androidx.webkit.Profile.DEFAULT_PROFILE_NAME) {
+                    ProfileStore.getInstance().getOrCreateProfile(targetName)
+                    WebViewCompat.setProfile(webView, targetName)
+                }
             } catch (e: Throwable) {
                 Log.w(TAG, "Native MULTI_PROFILE bind fell back to vault isolation: ${e.message}")
             }
@@ -71,9 +76,7 @@ class ProfileCookieStore(private val context: Context) {
         val set = knownOriginsByProfile.computeIfAbsent(profileId) {
             loadOriginsFromDisk(profileId)
         }
-        if (set.add(origin)) {
-            // Persist current cookies eagerly in background if needed
-        }
+        set.add(origin)
     }
 
     /**
@@ -83,12 +86,13 @@ class ProfileCookieStore(private val context: Context) {
         targetProfileId: Long,
         targetIncognito: Boolean
     ) = mutex.withLock {
-        if (supportsNativeMultiProfile && !targetIncognito && !isInIncognitoSession) {
+        val nativeMulti = withContext(Dispatchers.Main) { supportsNativeMultiProfile }
+        if (nativeMulti && !targetIncognito && !isInIncognitoSession) {
             currentActiveProfileId = targetProfileId
             return@withLock
         }
 
-        val cm = CookieManager.getInstance()
+        val cm = withContext(Dispatchers.Main) { CookieManager.getInstance() }
         val prevProfileId = currentActiveProfileId
 
         // 1. Save outgoing normal profile cookies before clearing
@@ -104,11 +108,11 @@ class ProfileCookieStore(private val context: Context) {
                     WebStorage.getInstance().deleteAllData()
                 } catch (_: Throwable) {
                 }
-            }
-            if (supportsNativeMultiProfile) {
-                try {
-                    ProfileStore.getInstance().deleteProfile("hydra_incognito_ephemeral")
-                } catch (_: Throwable) {
+                if (nativeMulti) {
+                    try {
+                        ProfileStore.getInstance().deleteProfile("hydra_incognito_ephemeral")
+                    } catch (_: Throwable) {
+                    }
                 }
             }
         }
@@ -116,22 +120,23 @@ class ProfileCookieStore(private val context: Context) {
         // 3. Apply target session cookies
         if (targetIncognito) {
             clearCookiesSuspending(cm)
-            cm.setAcceptCookie(true)
+            withContext(Dispatchers.Main) { cm.setAcceptCookie(true) }
             isInIncognitoSession = true
         } else {
             if (prevProfileId != targetProfileId || isInIncognitoSession) {
                 clearCookiesSuspending(cm)
                 restoreCookiesFromDisk(targetProfileId, cm)
             }
-            cm.setAcceptCookie(true)
+            withContext(Dispatchers.Main) { cm.setAcceptCookie(true) }
             isInIncognitoSession = false
             currentActiveProfileId = targetProfileId
         }
-        cm.flush()
+        withContext(Dispatchers.Main) { cm.flush() }
     }
 
     suspend fun clearIncognitoSession() = mutex.withLock {
-        val cm = CookieManager.getInstance()
+        val nativeMulti = withContext(Dispatchers.Main) { supportsNativeMultiProfile }
+        val cm = withContext(Dispatchers.Main) { CookieManager.getInstance() }
         if (isInIncognitoSession) {
             clearCookiesSuspending(cm)
             withContext(Dispatchers.Main) {
@@ -142,12 +147,14 @@ class ProfileCookieStore(private val context: Context) {
             }
             isInIncognitoSession = false
             currentActiveProfileId?.let { restoreCookiesFromDisk(it, cm) }
-            cm.flush()
+            withContext(Dispatchers.Main) { cm.flush() }
         }
-        if (supportsNativeMultiProfile) {
-            try {
-                ProfileStore.getInstance().deleteProfile("hydra_incognito_ephemeral")
-            } catch (_: Throwable) {
+        if (nativeMulti) {
+            withContext(Dispatchers.Main) {
+                try {
+                    ProfileStore.getInstance().deleteProfile("hydra_incognito_ephemeral")
+                } catch (_: Throwable) {
+                }
             }
         }
     }
@@ -155,10 +162,14 @@ class ProfileCookieStore(private val context: Context) {
     suspend fun deleteProfileData(profileId: Long) = mutex.withLock {
         knownOriginsByProfile.remove(profileId)
         vaultFile(profileId).delete()
-        if (supportsNativeMultiProfile) {
-            try {
-                ProfileStore.getInstance().deleteProfile(profilePartitionName(profileId))
-            } catch (_: Throwable) {
+        val nativeMulti = withContext(Dispatchers.Main) { supportsNativeMultiProfile }
+        val partition = profilePartitionName(profileId)
+        if (nativeMulti && partition != androidx.webkit.Profile.DEFAULT_PROFILE_NAME) {
+            withContext(Dispatchers.Main) {
+                try {
+                    ProfileStore.getInstance().deleteProfile(partition)
+                } catch (_: Throwable) {
+                }
             }
         }
     }

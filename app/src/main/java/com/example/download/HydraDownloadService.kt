@@ -138,7 +138,7 @@ class HydraDownloadService : Service() {
         private const val TAG = "HydraDownloadService"
         const val CHANNEL_ID = "hydra_downloads_channel"
         const val NOTIFICATION_ID = 4201
-        const val ACTION_OPEN_DOWNLOADS = "com.securebrowser.app.ACTION_OPEN_DOWNLOADS"
+        const val ACTION_OPEN_DOWNLOADS = "com.securebrowser.hydra.ACTION_OPEN_DOWNLOADS"
 
         fun ensureNotificationChannel(context: Context) {
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return

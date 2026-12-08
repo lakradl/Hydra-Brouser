@@ -33,6 +33,7 @@ class HydraApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        ensureWebViewCacheDirs()
         database = HydraDatabase.getInstance(this)
         settingsStore = BrowserSettingsStore(this)
         profileCookieStore = ProfileCookieStore(this)
@@ -65,6 +66,15 @@ class HydraApplication : Application() {
                     }
                 }
             }
+        }
+    }
+
+    private fun ensureWebViewCacheDirs() {
+        try {
+            val base = java.io.File(cacheDir, "WebView/Default/HTTP Cache/Code Cache")
+            java.io.File(base, "wasm").mkdirs()
+            java.io.File(base, "js").mkdirs()
+        } catch (_: Throwable) {
         }
     }
 }

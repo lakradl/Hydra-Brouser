@@ -1,4 +1,4 @@
-# Hydra Browser (`com.securebrowser.app`, v2.4)
+# Hydra Browser (`com.securebrowser.hydra`, v2.4)
 
 Android System WebView browser in Kotlin with Jetpack Compose, multi-profile cookie isolation, built-in WireGuard VPN (`GoBackend`), ad-blocking, userscripts, shared Home Pins, unified Light/Dark UI theme, and reliable background MediaStore downloads.
 

@@ -13,7 +13,7 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.securebrowser.app"
+    applicationId = "com.securebrowser.hydra"
     minSdk = 26
     targetSdk = 35
     versionCode = 24
